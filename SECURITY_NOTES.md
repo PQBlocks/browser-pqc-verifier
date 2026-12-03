@@ -22,8 +22,8 @@ Security architecture, memory characteristics, dependency analysis, and threat m
 
 ## Runtime Memory and Cryptographic Hygiene
 
-- **Constant-Time Cryptographic Primitives**:
-  Low-level signature verification algorithms are executed by `@noble/post-quantum`, which utilizes constant-time operations for polynomial arithmetic, NTT transforms, and hashing routines to mitigate side-channel timing attacks.
+- **Cryptographic Primitives and Timing**:
+  Low-level signature verification is executed by `@noble/post-quantum`. Being pure JavaScript, it does not claim constant-time execution; use a reviewed native backend if timing side channels are in your threat model.
 - **Memory Management and Zeroization**:
   JavaScript engines (V8, SpiderMonkey) execute automated garbage collection without programmatic memory zeroization guarantees. However, because this package operates strictly as a verification library, it processes public certificates and public keys only; no private key material is ever handled or held in memory.
 - **Randomness and Entropy Sources**:
@@ -32,7 +32,7 @@ Security architecture, memory characteristics, dependency analysis, and threat m
 ## Dependencies and Security Posture
 
 The package strictly minimizes external dependencies:
-- `@noble/post-quantum`: Production-grade, zero-dependency pure JavaScript library audited by independent security firms for cryptographic correctness and constant-time behavior.
+- `@noble/post-quantum`: zero-dependency pure JavaScript library. It is self-audited and has not been independently audited.
 
 ### Security Audit Status
 Automated vulnerability scanning is performed via `npm audit` against the GitHub Advisory Database and npm registry. The dependency graph reports 0 vulnerabilities and 0 known security advisories. Continuous security scanning is integrated into build and release pipelines.

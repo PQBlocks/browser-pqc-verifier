@@ -28,7 +28,7 @@ npm install @pqblocks/browser-pqc-verifier
 ### Compatibility Matrix
 - **Browser Environments**: Modern evergreen browsers supporting ES2022 modules and `crypto.getRandomValues`.
 - **Server Runtime**: Node.js v18.0.0 or higher.
-- **Dependencies**: `@noble/post-quantum` (pure JavaScript, constant-time audited primitives).
+- **Dependencies**: `@noble/post-quantum` (pure JavaScript; self-audited upstream, no independent audit, no constant-time guarantee).
 
 ## Usage
 
@@ -185,7 +185,7 @@ Evaluates certificate parameters against compliance profiles including `STRICT_C
 
 ## Security Considerations
 
-- **Audited Constant-Time Primitives**: All underlying mathematical operations for lattice and hash-based signature checks delegate directly to `@noble/post-quantum`, which features constant-time arithmetic to mitigate timing side channels.
+- **Delegated Primitives**: All lattice and hash-based signature checks delegate to `@noble/post-quantum`. That library has not been independently audited and, being pure JavaScript, does not claim constant-time execution.
 - **Memory Management and Zeroization**: JavaScript runtimes (V8, SpiderMonkey, JavaScriptCore) employ garbage collection where heap memory cannot be immediately zeroized. Public keys, certificates, and nonces are processed in immutable `Uint8Array` buffers.
 - **Hostile Input Defense**: The ASN.1 parser enforces strict bounds checking, tag length validation, and recursion limits to prevent denial-of-service via malformed, truncated, or cyclic ASN.1 structures.
 - **Dependency Audit**: The package maintains zero native binary dependencies and passes automated security vulnerability audits with zero reported advisories.
