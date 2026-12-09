@@ -146,6 +146,50 @@ console.log('CNSA 2.0 Compliant:', compliance.compliant);
 console.log('Migration Readiness Score:', compliance.readinessScore);
 ```
 
+## Architecture
+
+```mermaid
+flowchart TD
+    Entry["Public Entry (src/index.js: verifyPqChain, normalizeCertBundle)"] --> PEM["src/pem.js & src/der.js (readTlv, decodeOid, splitDerBundle)"]
+    PEM --> X509["src/x509.js & src/spki.js (parseCertificate, extractSpki, resolveParams)"]
+    X509 --> Ext["src/extensions.js (parseExtensions, checkHostNameConstraints)"]
+    Entry --> Trust["src/trust-anchors.js (loadTrustAnchorsFromPem / Der, TrustStore)"]
+    Entry --> Chain["src/chain.js (verifyChain: RFC 5280 walk, maxDepth=5)"]
+    Chain --> MLDSA["src/mldsa.js (@noble/post-quantum ml-dsa)"]
+    Chain --> SLHDSA["src/slhdsa.js (@noble/post-quantum slh-dsa)"]
+    Entry --> Rev["src/crl.js, src/ocsp.js, src/cms.js (static CRL / OCSP / CMS parsing)"]
+    X509 --> CBOM["src/cbom.js (generateCbom, generateCycloneDxCbom)"]
+    X509 --> Policy["src/policy.js (evaluateChainPolicy: STRICT_CNSA_2_0, TRANSITION_HYBRID)"]
+```
+
+```mermaid
+sequenceDiagram
+    participant App as "Browser / Node.js Caller"
+    participant API as "src/index.js (verifyPqChain)"
+    participant Parser as "src/x509.js & src/der.js"
+    participant Chain as "src/chain.js (verifyChain)"
+    participant MLDSA as "src/mldsa.js (@noble/post-quantum)"
+    participant CBOM as "src/cbom.js (generateCbom)"
+
+    App->>API: "verifyPqChain(rawCertChain, { trustAnchors, maxDepth, ctx, crls })"
+    API->>API: "normalizeCertBundle() & parseTrustAnchor()"
+    API->>Parser: "parseCertInput() -> parseCertificate() via readTlv()"
+    Parser-->>API: "Array of parsed PqCertificate objects"
+    alt "parsed.length > maxDepth"
+        API->>CBOM: "generateCbom(parsed)"
+        API-->>App: "{ verified: false, errors: ['E11: chain depth ...'], chain, cbom }"
+    else "Depth within limit"
+        loop "For each cert segment in chain"
+            API->>Chain: "verifyChain(leaf, intermediates, [issuerCert], { ctx })"
+            Chain->>MLDSA: "verify(alg, issuerPk, signatureValue, tbsCertificate, { ctx })"
+            MLDSA-->>Chain: "boolean (or MldsaVerificationError E9 / E23)"
+            Chain-->>API: "{ verified, errors }"
+        end
+        API->>CBOM: "generateCbom(withOidMap(parsed, oidMap))"
+        API-->>App: "{ verified, errors, chain, cbom }"
+    end
+```
+
 ## API Reference
 
 ### Core Verification Functions
