@@ -1,0 +1,24 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "@pqblocks/browser-pqc-verifier",
+  "description": "JavaScript library (browser and Node.js) that verifies post-quantum X.509 certificate chains: RFC 5280 path validation with ML-DSA and SLH-DSA signatures via @noble/post-quantum, DER/PEM parsing and CycloneDX CBOM output. Version 0.1.0; not a FIPS 140-3 validated module; the underlying primitives are not independently audited.",
+  "excludeFolders": [
+    "tests",
+    "bench",
+    "benchmarks",
+    "build",
+    "bin",
+    "node_modules",
+    "dist"
+  ],
+  "excludeFiles": [
+    "CHANGELOG.md",
+    "LICENSE.md",
+    "AGENTS.md",
+    "SECURITY.md",
+    "BENCHMARKS.md",
+    "EVIDENCE.md",
+    "TESTING.md",
+    "VERIFICATION_REPORT.md"
+  ]
+}
