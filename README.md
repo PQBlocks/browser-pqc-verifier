@@ -1,7 +1,7 @@
 # @pqblocks/browser-pqc-verifier
 
 [![npm version](https://img.shields.io/npm/v/@pqblocks/browser-pqc-verifier.svg)](https://www.npmjs.com/package/@pqblocks/browser-pqc-verifier)
-[![Docs](https://img.shields.io/badge/docs-pqblocks.github.io-059669.svg)](https://pqblocks.github.io/packages/browser-pqc-verifier/)
+[![Docs](https://img.shields.io/badge/docs-docs.pqblocks.org-059669.svg)](https://docs.pqblocks.org/packages/browser-pqc-verifier/)
 
 A high-performance post-quantum X.509 certificate and chain verification library designed for browser environments and Node.js runtimes.
 
@@ -28,7 +28,7 @@ Install the package via npm:
 npm install @pqblocks/browser-pqc-verifier
 ```
 
-Package & documentation: [npm (`@pqblocks/browser-pqc-verifier`)](https://www.npmjs.com/package/@pqblocks/browser-pqc-verifier) · [PQBlocks Docs](https://pqblocks.github.io/packages/browser-pqc-verifier/)
+Package & documentation: [npm (`@pqblocks/browser-pqc-verifier`)](https://www.npmjs.com/package/@pqblocks/browser-pqc-verifier) · [PQBlocks Docs](https://docs.pqblocks.org/packages/browser-pqc-verifier/)
 
 ### Compatibility Matrix
 - **Browser Environments**: Modern evergreen browsers supporting ES2022 modules and `crypto.getRandomValues`.
